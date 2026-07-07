@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>꿀쌤의 AI 용어 쉽게 설명하기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand" id="brandHome" role="button" tabindex="0">
+      <span class="brand-title">꿀쌤의 AI 용어 쉽게 설명하기</span>
+      <span class="brand-sub">AI 강사를 위한 초급자 언어 플래시카드 앱</span>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-btn" data-view="home">홈</button>
+      <button class="nav-btn" data-view="flashcard">플래시카드</button>
+      <button class="nav-btn" data-view="quiz">퀴즈</button>
+      <button class="nav-btn" data-view="core10">2차시 핵심10</button>
+      <button class="nav-btn" data-view="search">용어 검색</button>
+      <button class="nav-btn" data-view="progress">학습 완료</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="app-main"></main>
+
+<footer class="app-footer">
+  <p>본 앱은 서버 없이 브라우저에서만 동작합니다. 학습 기록은 이 브라우저(localStorage)에만 저장됩니다.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
