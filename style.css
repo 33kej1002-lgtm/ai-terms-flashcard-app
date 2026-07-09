@@ -310,7 +310,7 @@ button {
   width: 100%;
   min-height: 380px;
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1), height 0.2s ease;
   cursor: pointer;
 }
 
@@ -320,7 +320,10 @@ button {
 
 .flip-face {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   backface-visibility: hidden;
   border-radius: var(--radius-lg);
   padding: 40px;
@@ -328,6 +331,7 @@ button {
   flex-direction: column;
   justify-content: center;
   box-shadow: var(--shadow-medium);
+  box-sizing: border-box;
 }
 
 .flip-front {
@@ -361,7 +365,7 @@ button {
   background: var(--white);
   border: 3px solid var(--honey-yellow);
   transform: rotateY(180deg);
-  overflow-y: auto;
+  overflow-y: visible;
 }
 
 .flip-back h4 {

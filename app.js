@@ -237,6 +237,19 @@ function renderFlashcardView(setKey) {
     markCardDone(setKey, item.order);
     render();
   });
+  adjustFlipCardHeight();
+}
+
+function adjustFlipCardHeight() {
+  const cardEl = document.getElementById('flipCard');
+  if (!cardEl) return;
+  const front = cardEl.querySelector('.flip-front');
+  const back = cardEl.querySelector('.flip-back');
+  const frontH = front ? front.scrollHeight : 0;
+  const backH = back ? back.scrollHeight : 0;
+  const minBase = 380;
+  const target = Math.max(minBase, frontH, backH) + 4;
+  cardEl.style.height = target + 'px';
 }
 
 // ------------------ 객관식 퀴즈 ------------------
@@ -505,3 +518,9 @@ function renderProgress() {
 // ------------------ 초기화 ------------------
 
 navigate('home');
+
+window.addEventListener('resize', () => {
+  if (currentView === 'flashcard' || currentView === 'core10') {
+    adjustFlipCardHeight();
+  }
+});
